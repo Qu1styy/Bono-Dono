@@ -151,3 +151,18 @@
         justify-content: space-between;
     }
 }
+.bonus_checkout_option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    color: #70451f;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.bonus_checkout_option input {
+    width: 16px;
+    height: 16px;
+    accent-color: #FEBA00;
+}

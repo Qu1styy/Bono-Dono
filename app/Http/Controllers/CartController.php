@@ -128,6 +128,7 @@ class CartController extends Controller
             'customer_email' => 'required|email|max:255',
             'certificate_type' => 'required|string|in:electronic,gift_box',
             'delivery_address' => 'nullable|string',
+            'use_bonuses' => 'nullable|boolean',
         ]);
 
         $total = 0;
@@ -139,6 +140,7 @@ class CartController extends Controller
         $discountAmount = 0;
         $promoCode = null;
         $promo = null;
+        $bonusDiscount = 0;
 
         if ($appliedPromo && $total > 0) {
             // Проверяем код ещё раз: его могли использовать в другой сессии.
@@ -175,6 +177,13 @@ class CartController extends Controller
 
         $finalTotal = max(0, $total - $discountAmount);
 
+        $user = Auth::user();
+        if ($request->boolean('use_bonuses') && $user && $user->bonus_balance > 0) {
+            $bonusDiscount = min((int) $user->bonus_balance, (int) floor($finalTotal));
+            $discountAmount += $bonusDiscount;
+            $finalTotal = max(0, $finalTotal - $bonusDiscount);
+        }
+
         $order = Order::create([
             'user_id' => Auth::id(),
             'city' => session('selected_city', 'Томск'),
@@ -198,9 +207,13 @@ class CartController extends Controller
             ]);
         }
 
+        if ($bonusDiscount > 0) {
+            $user->bonus_balance -= $bonusDiscount;
+            $user->save();
+        }
+
         // Add 5% bonus to user balance if logged in
         if (Auth::check()) {
-            $user = Auth::user();
             $earnedBonuses = (int)round($finalTotal * 0.05);
             $user->bonus_balance += $earnedBonuses;
             $user->save();

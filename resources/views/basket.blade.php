@@ -163,6 +163,15 @@
                     <input class="modal_input" type="text" name="delivery_address" placeholder="Адрес доставки (город, улица, дом)">
                 </div>
 
+                @auth
+                    @if(Auth::user()->bonus_balance > 0)
+                        <label class="bonus_checkout_option">
+                            <input type="checkbox" name="use_bonuses" value="1">
+                            <span>Списать бонусы (доступно: {{ number_format(Auth::user()->bonus_balance, 0, '', ' ') }})</span>
+                        </label>
+                    @endif
+                @endauth
+
                 <button type="submit" class="basket_summary_button" style="cursor: pointer; font-family: inherit; margin-top: 10px;">
                     Подтвердить и оплатить ({{ number_format($finalTotal, 0, '', ' ') }} ₽)
                 </button>
