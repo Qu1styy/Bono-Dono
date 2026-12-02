@@ -101,6 +101,12 @@ class CartController extends Controller
             return redirect()->route('basket')->with('promo_error', 'Промокод не найден или неактивен.');
         }
 
+        if (Auth::check() && Order::where('user_id', Auth::id())
+            ->where('promo_code', $promo->code)
+            ->exists()) {
+            return redirect()->route('basket')->with('promo_error', 'Вы уже использовали этот промокод.');
+        }
+
         session()->put('applied_promo', [
             'code' => $promo->code,
             'discount_percent' => (float)$promo->discount_percent,
@@ -146,6 +152,22 @@ class CartController extends Controller
                 return redirect()->route('basket')->with('promo_error', 'Этот промокод уже использован или больше неактивен.');
             }
 
+            $alreadyUsed = Order::where('promo_code', $promo->code)
+                ->where(function ($query) use ($request) {
+                    if (Auth::check()) {
+                        $query->where('user_id', Auth::id());
+                    } else {
+                        $query->where('customer_email', $request->customer_email);
+                    }
+                })
+                ->exists();
+
+            if ($alreadyUsed) {
+                session()->forget('applied_promo');
+
+                return redirect()->route('basket')->with('promo_error', 'Вы уже использовали этот промокод.');
+            }
+
             $appliedPromo['discount_percent'] = (float) $promo->discount_percent;
             $discountAmount = round(($total * $appliedPromo['discount_percent']) / 100, 2);
             $promoCode = $promo->code;
@@ -174,11 +196,6 @@ class CartController extends Controller
                 'quantity' => $details['quantity'],
                 'price' => $details['price'],
             ]);
-        }
-
-        // Промокод можно использовать только один раз.
-        if ($promo) {
-            $promo->update(['is_active' => false]);
         }
 
         // Add 5% bonus to user balance if logged in
