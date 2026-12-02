@@ -75,11 +75,9 @@ class HomeController extends Controller
 
     public function city(Request $request)
     {
-        $allowedCities = ['Томск', 'Москва', 'Санкт-Петербург'];
-
         if ($request->isMethod('post') && $request->filled('city')) {
             $request->validate([
-                'city' => ['required', 'string', 'max:100', 'in:' . implode(',', $allowedCities)],
+                'city' => ['required', 'string', 'max:100'],
             ]);
 
             session(['selected_city' => $request->city]);
