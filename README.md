@@ -1,58 +1,187 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bono Dono
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Bono Dono — интернет-магазин подарочных сертификатов на Laravel. В проекте есть каталог, поиск и фильтрация, карточки товаров, корзина, промокоды, бонусы, оформление заказов, отзывы, избранное, выбор города и панель администратора.
 
-## About Laravel
+## Требования
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP 8.3 или новее;
+- Composer 2;
+- MySQL 8+ или совместимый MariaDB;
+- Apache/Nginx с включённым PHP;
+- расширения PHP: `mbstring`, `openssl`, `pdo`, `pdo_mysql`, `fileinfo`, `tokenizer`, `xml`, `ctype`, `json`;
+- Node.js и npm — только если нужно пересобрать frontend-ресурсы.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Установка на обычный сервер
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Загрузить проект
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Склонируйте репозиторий или загрузите архив проекта на сервер. Рабочая директория Laravel должна находиться отдельно от публичной директории сервера.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd /var/www
+git clone https://github.com/Qu1styy/Bono-Dono.git bono-dono
+cd bono-dono
+git checkout laravel-version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Установить PHP-зависимости
 
-## Contributing
+```bash
+composer install --no-dev --optimize-autoloader
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Создать файл окружения
 
-## Code of Conduct
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+На Windows вместо `cp` скопируйте `.env.example` в `.env` вручную.
 
-## Security Vulnerabilities
+### 4. Создать базу MySQL
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Создайте пустую базу данных и пользователя с правами на неё:
 
-## License
+```sql
+CREATE DATABASE bono_dono CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Заполните `.env`:
+
+```env
+APP_NAME="Bono Dono"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://example.com
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=bono_dono
+DB_USERNAME=bono_dono_user
+DB_PASSWORD=сильный_пароль
+
+SESSION_DRIVER=database
+FILESYSTEM_DISK=local
+```
+
+Не добавляйте `.env` в Git: в нём находятся пароли и ключ приложения.
+
+### 5. Выполнить миграции
+
+Для чистой базы с демонстрационными данными:
+
+```bash
+php artisan migrate --seed --force
+```
+
+Если база уже содержит данные, используйте только:
+
+```bash
+php artisan migrate --force
+```
+
+### 6. Настроить публичную директорию
+
+Document Root домена должен указывать именно на:
+
+```text
+/var/www/bono-dono/public
+```
+
+Нельзя указывать Document Root на корень проекта: тогда могут стать доступны `.env`, `app`, `config` и другие служебные файлы.
+
+Для Apache нужен файл `public/.htaccess` и разрешение переопределений:
+
+```apache
+<Directory /var/www/bono-dono/public>
+    AllowOverride All
+    Require all granted
+</Directory>
+```
+
+После изменения конфигурации перезапустите Apache:
+
+```bash
+sudo systemctl reload apache2
+```
+
+### 7. Права на папки
+
+Laravel должен иметь право записи в `storage`, `bootstrap/cache` и `public/uploads`:
+
+```bash
+sudo chown -R www-data:www-data storage bootstrap/cache public/uploads
+sudo chmod -R 775 storage bootstrap/cache public/uploads
+```
+
+Папка `public/uploads/products` создаётся автоматически при первой загрузке картинки товара.
+
+### 8. Очистить кэш и оптимизировать приложение
+
+```bash
+php artisan optimize:clear
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+```
+
+## Локальный запуск в XAMPP
+
+1. Поместите проект в `C:\xampp\htdocs`.
+2. Запустите Apache и MySQL.
+3. Создайте базу `bono_dono` в phpMyAdmin.
+4. Настройте `.env` на MySQL.
+5. Выполните:
+
+```powershell
+cd C:\xampp\htdocs
+& C:\xampp\php\php.exe artisan migrate --seed
+& C:\xampp\php\php.exe artisan optimize:clear
+```
+
+Для Apache желательно настроить Document Root на `C:\xampp\htdocs\public`.
+
+## Демо-доступ после `migrate --seed`
+
+Администратор:
+
+```text
+Email: admin@bonodono.ru
+Пароль: admin123
+```
+
+Тестовый пользователь:
+
+```text
+Email: artem@example.ru
+Пароль: password123
+```
+
+После установки на реальном сервере обязательно смените демонстрационные пароли.
+
+## Возможности администратора
+
+- просмотр заказов;
+- изменение статуса заказа;
+- добавление товаров и загрузка изображений;
+- удаление товаров;
+- добавление и удаление новостей.
+
+## Полезные команды
+
+```bash
+php artisan migrate:status
+php artisan migrate
+php artisan optimize:clear
+php artisan test
+```
+
+Если появляется ошибка `Unknown database`, проверьте, что MySQL запущен, база существует, а значения `DB_*` в `.env` совпадают с настройками сервера.
+
+Если появляется ошибка `No application encryption key has been specified`, выполните:
+
+```bash
+php artisan key:generate
+```
