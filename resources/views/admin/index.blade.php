@@ -55,6 +55,18 @@
             margin-bottom: 12px;
             outline: none;
         }
+        .admin_file {
+            width: 100%;
+            height: 42px;
+            border: 1px solid #d9d9d9;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-family: inherit;
+            box-sizing: border-box;
+            margin-bottom: 12px;
+            background: #fff;
+        }
         .admin_textarea {
             height: 80px;
             padding: 10px 14px;
@@ -182,7 +194,7 @@
 
         <div style="margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px;">
             <h3 style="font-size: 18px; margin-bottom: 15px;">Добавить впечатление</h3>
-            <form action="{{ route('admin.products.store') }}" method="POST">
+            <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
                     <input class="admin_input" type="text" name="title" placeholder="Название впечатления *" required>
@@ -194,6 +206,7 @@
                     </select>
                     <input class="admin_input" type="number" step="0.01" name="price" placeholder="Цена (руб.) *" required>
                     <input class="admin_input" type="text" name="subtitle" placeholder="Подзаголовок (напр. 2 человека • 60 мин)">
+                    <input class="admin_file" type="file" name="image" accept="image/jpeg,image/png,image/webp">
                 </div>
                 <textarea class="admin_textarea" name="description" placeholder="Описание впечатления *" required></textarea>
                 <button type="submit" class="admin_btn">Добавить в каталог</button>
