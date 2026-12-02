@@ -1,0 +1,153 @@
+.basket {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.basket_items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.basket_item {
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.basket_item_info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.basket_item_img {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.basket_item_title {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.basket_item_subtitle {
+    font-size: 14px;
+    color: #8B8B8B;
+}
+
+.basket_item_actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.basket_item_price {
+    color: #FEBA00;
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.basket_item_remove {
+    padding: 10px 16px;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.basket_item_remove:hover {
+    background-color: #FEBA00;
+    color: #FFFFFF;
+}
+
+.basket_summary {
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.basket_summary_title {
+    font-size: 24px;
+}
+
+.basket_summary_row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    color: #8B8B8B;
+}
+
+.basket_summary_total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    font-weight: bold;
+    border-top: 1px solid #E5E5E5;
+    padding-top: 15px;
+}
+
+.basket_summary_total_price {
+    color: #FEBA00;
+}
+
+.basket_summary_input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.basket_summary_button {
+    width: 100%;
+    height: 48px;
+    background-color: #FEBA00;
+    color: #FFFFFF;
+    border: 1px solid #d9d9d9;
+    border-radius: 12px;
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.basket_summary_button:hover {
+    background-color: #FFFFFF;
+    color: #FEBA00;
+}
+
+@media (max-width: 1000px) {
+    .basket {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .basket_item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .basket_item_actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

@@ -1,0 +1,185 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\Promocode;
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+
+class CartController extends Controller
+{
+    public function index()
+    {
+        $cart = session()->get('cart', []);
+        $items = [];
+        $total = 0;
+
+        foreach ($cart as $id => $details) {
+            $items[] = (object)[
+                'id' => $id,
+                'title' => $details['title'],
+                'subtitle' => $details['subtitle'] ?? '',
+                'price' => $details['price'],
+                'quantity' => $details['quantity'],
+                'image' => $details['image'],
+                'subtotal' => $details['price'] * $details['quantity'],
+            ];
+            $total += $details['price'] * $details['quantity'];
+        }
+
+        $appliedPromo = session()->get('applied_promo');
+        $discountAmount = 0;
+
+        if ($appliedPromo && $total > 0) {
+            $discountAmount = round(($total * $appliedPromo['discount_percent']) / 100, 2);
+        }
+
+        $finalTotal = max(0, $total - $discountAmount);
+
+        return view('basket', compact('items', 'total', 'discountAmount', 'finalTotal', 'appliedPromo'));
+    }
+
+    public function add(Request $request, $id)
+    {
+        $product = Product::findOrFail($id);
+        $cart = session()->get('cart', []);
+
+        if (isset($cart[$id])) {
+            $cart[$id]['quantity']++;
+        } else {
+            $cart[$id] = [
+                'title' => $product->title,
+                'subtitle' => $product->subtitle,
+                'price' => (float)$product->price,
+                'quantity' => 1,
+                'image' => $product->image,
+            ];
+        }
+
+        session()->put('cart', $cart);
+
+        return redirect()->route('basket')->with('success', "«{$product->title}» добавлен в корзину!");
+    }
+
+    public function update(Request $request, $id)
+    {
+        $cart = session()->get('cart', []);
+
+        if (isset($cart[$id])) {
+            $qty = max(1, (int)$request->quantity);
+            $cart[$id]['quantity'] = $qty;
+            session()->put('cart', $cart);
+        }
+
+        return redirect()->route('basket');
+    }
+
+    public function remove($id)
+    {
+        $cart = session()->get('cart', []);
+
+        if (isset($cart[$id])) {
+            unset($cart[$id]);
+            session()->put('cart', $cart);
+        }
+
+        return redirect()->route('basket')->with('success', 'Товар удален из корзины.');
+    }
+
+    public function applyPromo(Request $request)
+    {
+        $request->validate(['promo_code' => 'required|string']);
+
+        $code = strtoupper(trim($request->promo_code));
+        $promo = Promocode::where('code', $code)->where('is_active', true)->first();
+
+        if (!$promo) {
+            return redirect()->route('basket')->with('promo_error', 'Промокод не найден или неактивен.');
+        }
+
+        session()->put('applied_promo', [
+            'code' => $promo->code,
+            'discount_percent' => (float)$promo->discount_percent,
+        ]);
+
+        return redirect()->route('basket')->with('promo_success', "Промокод {$promo->code} применён: скидка {$promo->discount_percent}%!");
+    }
+
+    public function checkout(Request $request)
+    {
+        $cart = session()->get('cart', []);
+        if (empty($cart)) {
+            return redirect()->route('basket')->with('error', 'Ваша корзина пуста.');
+        }
+
+        $request->validate([
+            'customer_name' => 'required|string|max:255',
+            'customer_phone' => 'required|string|max:50',
+            'customer_email' => 'required|email|max:255',
+            'certificate_type' => 'required|string|in:electronic,gift_box',
+            'delivery_address' => 'nullable|string',
+        ]);
+
+        $total = 0;
+        foreach ($cart as $item) {
+            $total += $item['price'] * $item['quantity'];
+        }
+
+        $appliedPromo = session()->get('applied_promo');
+        $discountAmount = 0;
+        $promoCode = null;
+
+        if ($appliedPromo && $total > 0) {
+            $discountAmount = round(($total * $appliedPromo['discount_percent']) / 100, 2);
+            $promoCode = $appliedPromo['code'];
+        }
+
+        $finalTotal = max(0, $total - $discountAmount);
+
+        $order = Order::create([
+            'user_id' => Auth::id(),
+            'city' => session('selected_city', 'Томск'),
+            'customer_name' => $request->customer_name,
+            'customer_phone' => $request->customer_phone,
+            'customer_email' => $request->customer_email,
+            'certificate_type' => $request->certificate_type,
+            'delivery_address' => $request->delivery_address,
+            'promo_code' => $promoCode,
+            'discount_amount' => $discountAmount,
+            'total_price' => $finalTotal,
+            'status' => 'new',
+        ]);
+
+        foreach ($cart as $prodId => $details) {
+            OrderItem::create([
+                'order_id' => $order->id,
+                'product_id' => $prodId,
+                'quantity' => $details['quantity'],
+                'price' => $details['price'],
+            ]);
+        }
+
+        // Add 5% bonus to user balance if logged in
+        if (Auth::check()) {
+            $user = Auth::user();
+            $earnedBonuses = (int)round($finalTotal * 0.05);
+            $user->bonus_balance += $earnedBonuses;
+            $user->save();
+        }
+
+        // Clear cart and promo
+        session()->forget(['cart', 'applied_promo']);
+
+        return redirect()->route('order.success', $order->id);
+    }
+
+    public function success($id)
+    {
+        $order = Order::with('items.product')->findOrFail($id);
+        return view('order_success', compact('order'));
+    }
+}

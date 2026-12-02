@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\Category;
+use App\Models\News;
+use App\Models\Wishlist;
+use Illuminate\Support\Facades\Auth;
+
+class HomeController extends Controller
+{
+    public function index()
+    {
+        $promoProducts = Product::where('is_promo', true)->orWhere('is_popular', true)->take(3)->get();
+        $news = News::orderByDesc('id')->take(3)->get();
+        $categories = Category::all();
+
+        return view('index', compact('promoProducts', 'news', 'categories'));
+    }
+
+    public function catalog(Request $request)
+    {
+        $query = Product::with('category');
+
+        if ($request->filled('category')) {
+            $query->whereHas('category', function ($q) use ($request) {
+                $q->where('slug', $request->category);
+            });
+        }
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                  ->orWhere('subtitle', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        $products = $query->get();
+        $categories = Category::all();
+
+        $wishlistProductIds = [];
+        if (Auth::check()) {
+            $wishlistProductIds = Wishlist::where('user_id', Auth::id())->pluck('product_id')->toArray();
+        }
+
+        return view('catalog', compact('products', 'categories', 'wishlistProductIds'));
+    }
+
+    public function product($slug = null)
+    {
+        $product = $slug ? Product::with(['category', 'reviews'])->where('slug', $slug)->first() : null;
+        if (!$product) {
+            $product = Product::with(['category', 'reviews'])->firstOrFail();
+        }
+
+        $isWished = Auth::check() ? Wishlist::where('user_id', Auth::id())->where('product_id', $product->id)->exists() : false;
+
+        return view('product_card', compact('product', 'isWished'));
+    }
+
+    public function news()
+    {
+        $newsList = News::orderByDesc('id')->get();
+        return view('news', compact('newsList'));
+    }
+
+    public function city(Request $request)
+    {
+        if ($request->isMethod('post') && $request->filled('city')) {
+            session(['selected_city' => $request->city]);
+            return redirect()->back()->with('success', 'Город успешно изменён');
+        }
+
+        $currentCity = session('selected_city', 'Томск');
+        return view('city', compact('currentCity'));
+    }
+
+    public function menu()
+    {
+        return view('menu');
+    }
+}

@@ -1,0 +1,61 @@
+.city {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.city_card {
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    box-sizing: border-box;
+}
+
+.city_card:hover {
+    border-color: #FEBA00;
+}
+
+.city_card_active {
+    background-color: #FEBA00;
+    color: #FFFFFF;
+    border-color: #FEBA00;
+}
+
+.city_card_name {
+    font-size: 24px;
+    font-weight: bold;
+    word-break: break-word;
+}
+
+.city_card_info {
+    font-size: 14px;
+    color: #8B8B8B;
+    line-height: 1.4;
+}
+
+.city_card_active .city_card_info {
+    color: #FFFFFF;
+}
+
+@media (max-width: 1000px) {
+    .city {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .city {
+        grid-template-columns: 1fr;
+    }
+}
