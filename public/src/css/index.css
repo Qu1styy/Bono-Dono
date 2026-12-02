@@ -13,13 +13,16 @@
 }
 
 .promo_slides {
+    position: absolute;
+    inset: 0;
+    width: 100%;
     height: 100%;
-    min-width: 0;
-    flex: 1;
 }
 
 .promo_slide {
     display: none;
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     align-items: center;
@@ -32,6 +35,11 @@
 
 .promo_slide_active {
     display: flex;
+}
+
+.promo_content {
+    position: relative;
+    z-index: 1;
 }
 
 .promo_slide_gifts .promo_text {
@@ -61,8 +69,20 @@
     cursor: pointer;
     transition: 0.3s;
     flex-shrink: 0;
-    margin: 0 12px;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    margin: 0;
     padding: 0;
+    transform: translateY(-50%);
+}
+
+.promo_navigation_arrow[data-promo-direction="prev"] {
+    left: 18px;
+}
+
+.promo_navigation_arrow[data-promo-direction="next"] {
+    right: 18px;
 }
 
 .promo_navigation_arrow:hover {
