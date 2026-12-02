@@ -21,7 +21,8 @@
         <label for="phone"></label>
         <input class="register_form_input" placeholder="Телефон" id="phone" name="phone" type="tel" value="{{ old('phone') }}">
         <label for="password"></label>
-        <input class="register_form_input" placeholder="Пароль" id="password" name="password" type="password" required>
+        <input class="register_form_input" placeholder="Пароль" id="password" name="password" type="password" minlength="8" required>
+        <input class="register_form_input" placeholder="Повторите пароль" id="password_confirmation" name="password_confirmation" type="password" minlength="8" required>
 
         <button type="submit" class="register_button" style="border: none; cursor: pointer; font-family: inherit;">
             Зарегистрироваться

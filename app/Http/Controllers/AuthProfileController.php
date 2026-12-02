@@ -9,6 +9,7 @@ use App\Models\Wishlist;
 use App\Models\Review;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 
 class AuthProfileController extends Controller
 {
@@ -24,7 +25,9 @@ class AuthProfileController extends Controller
     {
         $credentials = $request->validate([
             'email' => 'required|string|max:255',
-            'password' => 'required|string|min:4|max:255',
+            'password' => 'required|string|max:255',
+        ], [
+            'email.required' => 'Введите email или имя пользователя.',
         ]);
 
         // Allow login by email or phone/name
@@ -51,11 +54,22 @@ class AuthProfileController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'first_name' => 'nullable|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
-            'phone' => 'nullable|string|max:30',
-            'password' => 'required|string|min:4|max:255',
+            'name' => ['required', 'string', 'min:2', 'max:255', 'regex:/^[\p{L}\s-]+$/u'],
+            'first_name' => ['nullable', 'string', 'min:2', 'max:255', 'regex:/^[\p{L}\s-]+$/u'],
+            'email' => ['required', 'email:rfc', 'max:255', 'unique:users,email'],
+            'phone' => ['nullable', 'string', 'max:20', 'regex:/^\+?[0-9\s()\-]{10,20}$/'],
+            'password' => ['required', 'string', 'max:255', Password::min(8)->mixedCase()->numbers()->symbols(), 'confirmed'],
+        ], [
+            'name.regex' => 'Имя может содержать только буквы, пробелы и дефисы.',
+            'first_name.regex' => 'Фамилия может содержать только буквы, пробелы и дефисы.',
+            'email.email' => 'Введите корректный email, например name@example.com.',
+            'email.unique' => 'Пользователь с таким email уже зарегистрирован.',
+            'phone.regex' => 'Введите корректный номер телефона.',
+            'password.confirmed' => 'Пароли не совпадают.',
+            'password.min' => 'Пароль должен содержать минимум 8 символов.',
+            'password.mixed' => 'Пароль должен содержать заглавные и строчные буквы.',
+            'password.numbers' => 'Пароль должен содержать хотя бы одну цифру.',
+            'password.symbols' => 'Пароль должен содержать хотя бы один спецсимвол.',
         ]);
 
         $user = User::create([
@@ -100,10 +114,14 @@ class AuthProfileController extends Controller
         $user = Auth::user();
 
         $request->validate([
-            'name' => 'required|string|max:255',
-            'last_name' => 'nullable|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $user->id,
-            'phone' => 'nullable|string|max:30',
+            'name' => ['required', 'string', 'min:2', 'max:255', 'regex:/^[\p{L}\s-]+$/u'],
+            'last_name' => ['nullable', 'string', 'min:2', 'max:255', 'regex:/^[\p{L}\s-]+$/u'],
+            'email' => ['required', 'email:rfc', 'max:255', 'unique:users,email,' . $user->id],
+            'phone' => ['nullable', 'string', 'max:20', 'regex:/^\+?[0-9\s()\-]{10,20}$/'],
+        ], [
+            'email.email' => 'Введите корректный email, например name@example.com.',
+            'email.unique' => 'Пользователь с таким email уже зарегистрирован.',
+            'phone.regex' => 'Введите корректный номер телефона.',
         ]);
 
         $user->name = $request->name;
@@ -121,9 +139,13 @@ class AuthProfileController extends Controller
 
         $request->validate([
             'old_password' => 'required|string|max:255',
-            'new_password' => 'required|string|min:4|max:255',
+            'new_password' => ['required', 'string', 'max:255', Password::min(8)->mixedCase()->numbers()->symbols()],
             'new_rel_password' => 'required|string|max:255|same:new_password',
         ], [
+            'new_password.min' => 'Новый пароль должен содержать минимум 8 символов.',
+            'new_password.mixed' => 'Новый пароль должен содержать заглавные и строчные буквы.',
+            'new_password.numbers' => 'Новый пароль должен содержать хотя бы одну цифру.',
+            'new_password.symbols' => 'Новый пароль должен содержать хотя бы один спецсимвол.',
             'new_rel_password.same' => 'Пароли не совпадают.',
         ]);
 
