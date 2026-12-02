@@ -17,7 +17,6 @@
     <section class="news">
         @forelse($newsList as $item)
             <div class="news_card">
-                <img src="{{ asset('src/img/news_img.png') }}" alt="{{ $item->title }}">
                 <p class="news_card_title">{{ $item->title }}</p>
                 <p class="news_card_date">{{ $item->content }}</p>
                 <p class="news_card_date_date">{{ $item->published_at ? date('d.m.Y', strtotime($item->published_at)) : '27 декабря 2025' }}</p>

@@ -83,11 +83,9 @@
                 <div class="news_content_card {{ $newsClasses[$idx % 3] }}">
                     <p class="news_content_card_name">{{ $item->title }}</p>
                     <p class="news_content_card_info">{{ Str::limit($item->content, 65) }}</p>
-                    <a class="button news_content_card_button" href="{{ route('news') }}">
-                        Подробнее
-                    </a>
                 </div>
             @endforeach
         </div>
+        <a class="button news_more_button" href="{{ route('news') }}">Больше новостей</a>
     </section>
 @endsection
