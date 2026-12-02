@@ -36,13 +36,13 @@ class AdminController extends Controller
         }
 
         $request->validate([
-            'title' => 'required|string|max:255',
+            'title' => 'required|string|min:2|max:255',
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|numeric|min:0',
-            'description' => 'required|string',
-            'subtitle' => 'nullable|string',
-            'people_count' => 'nullable|string',
-            'duration' => 'nullable|string',
+            'description' => 'required|string|min:10|max:5000',
+            'subtitle' => 'nullable|string|max:255',
+            'people_count' => 'nullable|string|max:100',
+            'duration' => 'nullable|string|max:100',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
@@ -100,8 +100,8 @@ class AdminController extends Controller
         }
 
         $request->validate([
-            'title' => 'required|string|max:255',
-            'content' => 'required|string',
+            'title' => 'required|string|min:2|max:255',
+            'content' => 'required|string|min:10|max:10000',
         ]);
 
         News::create([
@@ -131,6 +131,9 @@ class AdminController extends Controller
         }
 
         $order = Order::findOrFail($id);
+        $request->validate([
+            'status' => 'required|string|in:new,processing,completed,cancelled',
+        ]);
         $order->status = $request->status;
         $order->save();
 

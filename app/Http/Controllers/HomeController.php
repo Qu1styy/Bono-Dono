@@ -22,6 +22,11 @@ class HomeController extends Controller
 
     public function catalog(Request $request)
     {
+        $request->validate([
+            'category' => 'nullable|string|max:100',
+            'search' => 'nullable|string|max:100',
+        ]);
+
         $query = Product::with('category');
 
         if ($request->filled('category')) {
@@ -70,7 +75,13 @@ class HomeController extends Controller
 
     public function city(Request $request)
     {
+        $allowedCities = ['Томск', 'Москва', 'Санкт-Петербург'];
+
         if ($request->isMethod('post') && $request->filled('city')) {
+            $request->validate([
+                'city' => ['required', 'string', 'max:100', 'in:' . implode(',', $allowedCities)],
+            ]);
+
             session(['selected_city' => $request->city]);
             return redirect()->back()->with('success', 'Город успешно изменён');
         }

@@ -23,8 +23,8 @@ class AuthProfileController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|string',
-            'password' => 'required|string',
+            'email' => 'required|string|max:255',
+            'password' => 'required|string|min:4|max:255',
         ]);
 
         // Allow login by email or phone/name
@@ -54,8 +54,8 @@ class AuthProfileController extends Controller
             'name' => 'required|string|max:255',
             'first_name' => 'nullable|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
-            'phone' => 'nullable|string|max:50',
-            'password' => 'required|string|min:4',
+            'phone' => 'nullable|string|max:30',
+            'password' => 'required|string|min:4|max:255',
         ]);
 
         $user = User::create([
@@ -103,7 +103,7 @@ class AuthProfileController extends Controller
             'name' => 'required|string|max:255',
             'last_name' => 'nullable|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
-            'phone' => 'nullable|string|max:50',
+            'phone' => 'nullable|string|max:30',
         ]);
 
         $user->name = $request->name;
@@ -120,9 +120,9 @@ class AuthProfileController extends Controller
         $user = Auth::user();
 
         $request->validate([
-            'old_password' => 'required|string',
-            'new_password' => 'required|string|min:4',
-            'new_rel_password' => 'required|same:new_password',
+            'old_password' => 'required|string|max:255',
+            'new_password' => 'required|string|min:4|max:255',
+            'new_rel_password' => 'required|string|max:255|same:new_password',
         ], [
             'new_rel_password.same' => 'Пароли не совпадают.',
         ]);
@@ -139,7 +139,7 @@ class AuthProfileController extends Controller
 
     public function activateBonusCode(Request $request)
     {
-        $request->validate(['bonus_code' => 'required|string']);
+        $request->validate(['bonus_code' => 'required|string|max:50|regex:/^[A-Za-z0-9_-]+$/']);
 
         $user = Auth::user();
         $code = strtoupper(trim($request->bonus_code));
@@ -187,7 +187,7 @@ class AuthProfileController extends Controller
         $request->validate([
             'author_name' => 'required|string|max:255',
             'rating' => 'required|integer|min:1|max:5',
-            'text' => 'required|string',
+            'text' => 'required|string|min:3|max:2000',
         ]);
 
         Review::create([

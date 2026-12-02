@@ -67,6 +67,7 @@ class CartController extends Controller
 
     public function update(Request $request, $id)
     {
+        $request->validate(['quantity' => 'required|integer|min:1|max:99']);
         $cart = session()->get('cart', []);
 
         if (isset($cart[$id])) {
@@ -92,7 +93,7 @@ class CartController extends Controller
 
     public function applyPromo(Request $request)
     {
-        $request->validate(['promo_code' => 'required|string']);
+        $request->validate(['promo_code' => 'required|string|max:50|regex:/^[A-Za-z0-9_-]+$/']);
 
         $code = strtoupper(trim($request->promo_code));
         $promo = Promocode::where('code', $code)->where('is_active', true)->first();
@@ -124,10 +125,10 @@ class CartController extends Controller
 
         $request->validate([
             'customer_name' => 'required|string|max:255',
-            'customer_phone' => 'required|string|max:50',
+            'customer_phone' => ['required', 'string', 'max:30', 'regex:/^[0-9+()\-\s]+$/'],
             'customer_email' => 'required|email|max:255',
             'certificate_type' => 'required|string|in:electronic,gift_box',
-            'delivery_address' => 'nullable|string',
+            'delivery_address' => 'nullable|string|max:500',
             'use_bonuses' => 'nullable|boolean',
         ]);
 
