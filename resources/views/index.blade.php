@@ -8,24 +8,37 @@
 
 @section('content')
     <section class="promo">
-        <a class="promo_navigation_arrow" href="{{ route('product', $promoProducts->first()->slug ?? '') }}">
+        <button class="promo_navigation_arrow" type="button" data-promo-direction="prev" aria-label="Предыдущая акция">
             <img src="{{ asset('src/img/button_left.svg') }}" alt="назад">
-        </a>
+        </button>
 
-        <div class="promo_content">
-            <div class="promo_text">
-                <p class="promo_text_var-1">Акция “НЕобычный подарок”</p>
-                <p class="promo_text_var-2">-15%</p>
-                <p class="promo_text_var-3">Скидка на готовые наборы c 8 по 21 сентября</p>
-                <a class="button" href="{{ route('catalog') }}">
-                    Выбрать набор
-                </a>
-            </div>
+        <div class="promo_slides">
+            <article class="promo_slide promo_slide_active" style="--promo-background: url('{{ asset('src/img/promo2.svg') }}');">
+                <div class="promo_content">
+                    <div class="promo_text">
+                        <p class="promo_text_var-1">Акция “НЕобычный подарок”</p>
+                        <p class="promo_text_var-2">-15%</p>
+                        <p class="promo_text_var-3">Скидка на готовые наборы c 8 по 21 сентября</p>
+                        <a class="button" href="{{ route('catalog') }}">Выбрать набор</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="promo_slide" style="--promo-background: url('{{ asset('src/img/promo1.svg') }}');">
+                <div class="promo_content">
+                    <div class="promo_text">
+                        <p class="promo_text_var-1">Подарок для двоих</p>
+                        <p class="promo_text_var-2">-20%</p>
+                        <p class="promo_text_var-3">Выбирайте впечатления для особенного дня</p>
+                        <a class="button" href="{{ route('catalog') }}">Выбрать подарок</a>
+                    </div>
+                </div>
+            </article>
         </div>
 
-        <a class="promo_navigation_arrow" href="{{ route('product', $promoProducts->skip(1)->first()->slug ?? '') }}">
+        <button class="promo_navigation_arrow" type="button" data-promo-direction="next" aria-label="Следующая акция">
             <img src="{{ asset('src/img/button_right.svg') }}" alt="вперёд">
-        </a>
+        </button>
     </section>
 
     <section class="quality">
@@ -89,3 +102,26 @@
         <a class="button news_more_button" href="{{ route('news') }}">Больше новостей</a>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        (() => {
+            const slides = [...document.querySelectorAll('.promo_slide')];
+            const arrows = document.querySelectorAll('[data-promo-direction]');
+            let activeIndex = 0;
+
+            const showSlide = (index) => {
+                activeIndex = (index + slides.length) % slides.length;
+                slides.forEach((slide, slideIndex) => {
+                    slide.classList.toggle('promo_slide_active', slideIndex === activeIndex);
+                });
+            };
+
+            arrows.forEach((arrow) => {
+                arrow.addEventListener('click', () => {
+                    showSlide(activeIndex + (arrow.dataset.promoDirection === 'next' ? 1 : -1));
+                });
+            });
+        })();
+    </script>
+@endpush
