@@ -24,7 +24,7 @@
                 </div>
             </article>
 
-            <article class="promo_slide" style="--promo-background: url('{{ asset('src/img/promo1.svg') }}');">
+            <article class="promo_slide promo_slide_gifts" style="--promo-background: url('{{ asset('src/img/promo-gifts.png') }}');">
                 <div class="promo_content">
                     <div class="promo_text">
                         <p class="promo_text_var-1">Подарок для двоих</p>

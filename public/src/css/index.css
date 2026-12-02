@@ -26,12 +26,26 @@
     justify-content: center;
     background-image: var(--promo-background);
     background-position: center;
-    background-size: cover;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
 }
 
 .promo_slide_active {
     display: flex;
+}
+
+.promo_slide_gifts .promo_text {
+    color: #70451f;
+}
+
+.promo_slide_gifts .promo_content .button {
+    color: #70451f;
+    border-color: #70451f;
+}
+
+.promo_slide_gifts .promo_content .button:hover {
+    color: #fff;
+    background: #70451f;
 }
 
 .promo_navigation_arrow {
