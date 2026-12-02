@@ -142,6 +142,9 @@
 
     <section class="description">
         <div class="description_description">
+            <div class="product_image_frame">
+                <img class="product_image" src="{{ asset($product->image ?: 'src/img/horse.png') }}" alt="{{ $product->title }}">
+            </div>
             <p class="description_description_name">Описание</p>
             <p class="description_description_text">{{ $product->description }}</p>
         </div>
