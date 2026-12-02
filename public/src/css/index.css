@@ -156,9 +156,9 @@
     box-sizing: border-box;
 }
 .quality_block img{
-    width: 28px;
-    height: 28px;
-    flex: 0 0 28px;
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
     margin: 0;
     object-fit: contain;
 }
