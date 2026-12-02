@@ -145,7 +145,12 @@ class AuthProfileController extends Controller
         $code = strtoupper(trim($request->bonus_code));
 
         if ($code === 'BONUS500' || $code === 'FRIEND') {
+            if ($user->bonus_code_used) {
+                return redirect()->route('profil')->with('bonus_error', 'Вы уже использовали бонусный код.');
+            }
+
             $user->bonus_balance += 500;
+            $user->bonus_code_used = true;
             $user->save();
             return redirect()->route('profil')->with('bonus_success', 'Код успешно активирован! Начислено 500 бонусов.');
         }

@@ -20,6 +20,7 @@ class User extends Authenticatable
         'phone',
         'password',
         'bonus_balance',
+        'bonus_code_used',
         'is_admin',
     ];
 
@@ -33,6 +34,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_admin' => 'boolean',
             'bonus_balance' => 'integer',
+            'bonus_code_used' => 'boolean',
         ];
     }
 
