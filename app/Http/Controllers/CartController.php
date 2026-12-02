@@ -132,10 +132,23 @@ class CartController extends Controller
         $appliedPromo = session()->get('applied_promo');
         $discountAmount = 0;
         $promoCode = null;
+        $promo = null;
 
         if ($appliedPromo && $total > 0) {
+            // Проверяем код ещё раз: его могли использовать в другой сессии.
+            $promo = Promocode::where('code', $appliedPromo['code'])
+                ->where('is_active', true)
+                ->first();
+
+            if (!$promo) {
+                session()->forget('applied_promo');
+
+                return redirect()->route('basket')->with('promo_error', 'Этот промокод уже использован или больше неактивен.');
+            }
+
+            $appliedPromo['discount_percent'] = (float) $promo->discount_percent;
             $discountAmount = round(($total * $appliedPromo['discount_percent']) / 100, 2);
-            $promoCode = $appliedPromo['code'];
+            $promoCode = $promo->code;
         }
 
         $finalTotal = max(0, $total - $discountAmount);
@@ -161,6 +174,11 @@ class CartController extends Controller
                 'quantity' => $details['quantity'],
                 'price' => $details['price'],
             ]);
+        }
+
+        // Промокод можно использовать только один раз.
+        if ($promo) {
+            $promo->update(['is_active' => false]);
         }
 
         // Add 5% bonus to user balance if logged in
