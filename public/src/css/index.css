@@ -150,17 +150,22 @@
     border-radius: 15px;
     display: flex;
     align-items: center;
+    gap: 10px;
     font-size: 14px;
-    padding: 0 10px;
+    padding: 8px 14px;
     box-sizing: border-box;
 }
 .quality_block img{
-    margin: 6px;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    margin: 0;
+    object-fit: contain;
 }
 
 .quality_block p{
     width: 100%;
-    text-align: center;
+    text-align: left;
 }
 
 .search{
