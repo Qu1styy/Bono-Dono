@@ -115,7 +115,6 @@
         <div class="card_name_name">Панель администратора</div>
     </section>
 
-    <!-- Заказы -->
     <div class="admin_section">
         <h2 class="admin_title">Заказы клиентов ({{ $orders->count() }})</h2>
         <div style="overflow-x: auto;">
@@ -157,7 +156,6 @@
         </div>
     </div>
 
-    <!-- Впечатления -->
     <div class="admin_section">
         <h2 class="admin_title">Впечатления каталога ({{ $products->count() }})</h2>
         <div style="overflow-x: auto;">
@@ -197,24 +195,23 @@
             <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
-                    <input class="admin_input" type="text" name="title" placeholder="Название впечатления *" required>
+                    <input class="admin_input" type="text" name="title" minlength="2" maxlength="255" placeholder="Название впечатления *" required>
                     <select class="admin_select" name="category_id" required>
                         <option value="">Категория *</option>
                         @foreach($categories as $c)
                             <option value="{{ $c->id }}">{{ $c->name }}</option>
                         @endforeach
                     </select>
-                    <input class="admin_input" type="number" step="0.01" name="price" placeholder="Цена (руб.) *" required>
-                    <input class="admin_input" type="text" name="subtitle" placeholder="Подзаголовок (напр. 2 человека • 60 мин)">
+                    <input class="admin_input" type="number" step="0.01" name="price" min="0" placeholder="Цена (руб.) *" required>
+                    <input class="admin_input" type="text" name="subtitle" maxlength="255" placeholder="Подзаголовок (напр. 2 человека • 60 мин)">
                     <input class="admin_file" type="file" name="image" accept="image/jpeg,image/png,image/webp">
                 </div>
-                <textarea class="admin_textarea" name="description" placeholder="Описание впечатления *" required></textarea>
+                <textarea class="admin_textarea" name="description" minlength="10" maxlength="5000" placeholder="Описание впечатления *" required></textarea>
                 <button type="submit" class="admin_btn">Добавить в каталог</button>
             </form>
         </div>
     </div>
 
-    <!-- Новости -->
     <div class="admin_section">
         <h2 class="admin_title">Новости ({{ $news->count() }})</h2>
         <div class="admin_news_table">
@@ -247,8 +244,8 @@
             <h3 style="font-size: 18px; margin-bottom: 15px;">Добавить новость</h3>
             <form action="{{ route('admin.news.store') }}" method="POST">
                 @csrf
-                <input class="admin_input" type="text" name="title" placeholder="Заголовок новости *" required>
-                <textarea class="admin_textarea" name="content" placeholder="Текст новости *" required></textarea>
+                <input class="admin_input" type="text" name="title" minlength="2" maxlength="255" placeholder="Заголовок новости *" required>
+                <textarea class="admin_textarea" name="content" minlength="10" maxlength="10000" placeholder="Текст новости *" required></textarea>
                 <button type="submit" class="admin_btn">Опубликовать</button>
             </form>
         </div>

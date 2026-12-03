@@ -26,7 +26,7 @@
                 <input type="hidden" name="category" value="{{ request('category') }}">
             @endif
             <label for="catalog_search"></label>
-            <input class="catalog_search_input" id="catalog_search" name="search" type="text" placeholder="Поиск подарка" value="{{ request('search') }}">
+            <input class="catalog_search_input" id="catalog_search" name="search" maxlength="100" type="text" placeholder="Поиск подарка" value="{{ request('search') }}">
             <button class="button" type="submit">
                 <img src="{{ asset('src/img/search.svg') }}" alt="поиск">
             </button>

@@ -81,7 +81,6 @@
             font-size: 14px;
             line-height: 1.5;
         }
-        /* Modal styling matching Bono Dono style */
         .modal_overlay {
             position: fixed;
             top: 0;
@@ -179,7 +178,6 @@
         </div>
     </section>
 
-    <!-- Блок отзывов в стиле Bono Dono -->
     <section class="reviews_block">
         <div class="reviews_header">
             <p class="reviews_title">Отзывы ({{ $product->reviews->count() }})</p>
@@ -205,14 +203,13 @@
         @endforelse
     </section>
 
-    <!-- Модалка отзыва -->
     <div class="modal_overlay" id="review_modal">
         <div class="modal_box">
             <button class="modal_close" onclick="document.getElementById('review_modal').style.display = 'none';">✕</button>
             <h3 style="font-size: 20px; margin-bottom: 20px;">Оставить отзыв</h3>
             <form action="{{ route('review.store', $product->id) }}" method="POST">
                 @csrf
-                <input class="modal_input" type="text" name="author_name" placeholder="Ваше имя *" value="{{ Auth::check() ? Auth::user()->name : '' }}" required>
+                <input class="modal_input" type="text" name="author_name" maxlength="255" placeholder="Ваше имя *" value="{{ Auth::check() ? Auth::user()->name : '' }}" required>
                 <select class="modal_select" name="rating" required>
                     <option value="5" selected>Оценка: 5 из 5 ★</option>
                     <option value="4">Оценка: 4 из 5 ★</option>
@@ -220,7 +217,7 @@
                     <option value="2">Оценка: 2 из 5 ★</option>
                     <option value="1">Оценка: 1 из 5 ★</option>
                 </select>
-                <textarea class="modal_textarea" name="text" placeholder="Ваш отзыв о впечатлении..." required></textarea>
+                <textarea class="modal_textarea" name="text" minlength="3" maxlength="2000" placeholder="Ваш отзыв о впечатлении..." required></textarea>
                 <button type="submit" class="btn_add_review" style="width: 100%; height: 44px;">Отправить</button>
             </form>
         </div>

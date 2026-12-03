@@ -31,7 +31,6 @@
 @endpush
 
 @section('content')
-    <!-- Скрытая форма обновления профиля -->
     <form id="profile_update_form" action="{{ route('profil.update') }}" method="POST" style="display: none;">
         @csrf
     </form>
@@ -42,33 +41,30 @@
         </div>
 
         <div class="profile_details_block">
-            <!-- 1. Имя и фамилия -->
             <div class="profile_details_block_item">
                 <h2 class="profile_details_block_name">Имя и фамилия</h2>
                 <div class="profile_details_block_info">
                     <label for="name_input" class="form_label">
-                        <input form="profile_update_form" name="name" placeholder="Имя" type="text" id="name_input" class="form_label_input" value="{{ old('name', $user->name) }}" required>
+                        <input form="profile_update_form" name="name" minlength="2" maxlength="255" data-format="name" placeholder="Имя" type="text" id="name_input" class="form_label_input" value="{{ old('name', $user->name) }}" required>
                     </label>
                     <label for="lastname_input" class="form_label">
-                        <input form="profile_update_form" name="last_name" placeholder="Фамилия" type="text" id="lastname_input" class="form_label_input" value="{{ old('last_name', $user->last_name) }}">
+                        <input form="profile_update_form" name="last_name" minlength="2" maxlength="255" data-format="name" placeholder="Фамилия" type="text" id="lastname_input" class="form_label_input" value="{{ old('last_name', $user->last_name) }}">
                     </label>
                 </div>
             </div>
 
-            <!-- 2. Контакты -->
             <div class="profile_details_block_item">
                 <h2 class="profile_details_block_name">Контакты</h2>
                 <div class="profile_details_block_info">
                     <label for="email_input" class="form_label">
-                        <input form="profile_update_form" name="email" placeholder="Email" type="email" id="email_input" class="form_label_input" value="{{ old('email', $user->email) }}" required>
+                        <input form="profile_update_form" name="email" maxlength="255" placeholder="Email" type="email" id="email_input" class="form_label_input" value="{{ old('email', $user->email) }}" required>
                     </label>
                     <label for="telephone_input" class="form_label">
-                        <input form="profile_update_form" name="phone" placeholder="Телефон" type="tel" id="telephone_input" class="form_label_input" value="{{ old('phone', $user->phone) }}">
+                        <input form="profile_update_form" name="phone" maxlength="20" data-format="phone" placeholder="Телефон" type="tel" id="telephone_input" class="form_label_input" value="{{ old('phone', $user->phone) }}">
                     </label>
                 </div>
             </div>
 
-            <!-- 3. Бонусы -->
             <div class="profile_details_block_item profile_details_block_item_bonus">
                 <h2 class="profile_details_block_name">Бонусы</h2>
                 <div class="profile_details_block_info">
@@ -76,13 +72,12 @@
                     <p class="profile_details_block_text">Копите 5% с покупок или введите подарочный код</p>
                     <form action="{{ route('profil.bonus') }}" method="POST" style="display: flex; gap: 8px; margin-top: 5px;">
                         @csrf
-                        <input class="form_label_input" type="text" name="bonus_code" placeholder="Код (BONUS500)" style="height: 38px; font-size: 13px;" required>
+                        <input class="form_label_input" type="text" name="bonus_code" maxlength="50" data-format="code" placeholder="Код (BONUS500)" style="height: 38px; font-size: 13px;" required>
                         <button type="submit" class="button" style="height: 38px; width: 42px; flex-shrink: 0; font-size: 13px; font-weight: bold;">+</button>
                     </form>
                 </div>
             </div>
 
-            <!-- 4. Смена пароля (span 2) -->
             <div class="password_change_block_container">
                 <div class="title_block title_block_sub">
                     <h2 class="title_block_heading">Изменить пароль</h2>
@@ -90,16 +85,16 @@
                 <form action="{{ route('profil.password') }}" method="POST" class="password_change_block_form_wrapper">
                     @csrf
                     <label for="old_password" class="form_label form_label_password">
-                        <input placeholder="Введите текущий пароль" type="password" id="old_password" name="old_password" class="form_label_input" required>
+                        <input placeholder="Введите текущий пароль" type="password" id="old_password" name="old_password" maxlength="255" class="form_label_input" required>
                     </label>
                     <button type="submit" id="change_password_desktop" class="form_label form_label_button desktop form_label_input form_label_input_button" style="border: none;">
                         Сменить пароль
                     </button>
                     <label for="new_password" class="form_label form_label_password">
-                        <input placeholder="Введите новый пароль" type="password" id="new_password" name="new_password" class="form_label_input" required>
+                        <input placeholder="Введите новый пароль" type="password" id="new_password" name="new_password" minlength="8" maxlength="255" data-format="password" class="form_label_input" required>
                     </label>
                     <label for="new_rel_password" class="form_label form_label_password">
-                        <input placeholder="Повторите пароль" type="password" id="new_rel_password" name="new_rel_password" class="form_label_input" required>
+                        <input placeholder="Повторите пароль" type="password" id="new_rel_password" name="new_rel_password" maxlength="255" data-matches="new_password" class="form_label_input" required>
                     </label>
                     <button type="submit" id="change_password_mobile" class="form_label form_label_button mobile form_label_input form_label_input_button" style="border: none;">
                         Сменить пароль
@@ -107,7 +102,6 @@
                 </form>
             </div>
 
-            <!-- 5. Действия аккаунта (3-я колонка 2-й строки) -->
             <div class="profile_details_block_item" style="justify-content: center; gap: 15px;">
                 <button form="profile_update_form" type="submit" class="form_label form_label_button desktop form_label_input form_label_input_button" style="border: none; width: 100%;">
                     Сохранить данные
@@ -121,7 +115,6 @@
             </div>
         </div>
 
-        <!-- История заказов -->
         @if($orders->isNotEmpty())
             <div class="profile_extra_block">
                 <h2 style="font-size: 20px; text-align: center; margin-bottom: 10px;">История заказов</h2>
@@ -162,7 +155,6 @@
             </div>
         @endif
 
-        <!-- Избранные впечатления -->
         @if($wishlists->isNotEmpty())
             <div class="profile_extra_block">
                 <h2 style="font-size: 20px; text-align: center; margin-bottom: 20px;">Избранные подарки</h2>

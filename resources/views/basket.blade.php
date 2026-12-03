@@ -112,11 +112,10 @@
                 <p>-{{ number_format($discountAmount, 0, '', ' ') }} ₽</p>
             </div>
 
-            <!-- Промокод -->
             <form action="{{ route('cart.promo') }}" method="POST" style="margin: 0;">
                 @csrf
                 <label for="promo_code"></label>
-                <input class="basket_summary_input" id="promo_code" name="promo_code" type="text" placeholder="Промокод (BONO15)" value="{{ $appliedPromo['code'] ?? '' }}" onchange="this.form.submit()">
+                <input class="basket_summary_input" id="promo_code" name="promo_code" required maxlength="50" data-format="code" type="text" placeholder="Промокод (BONO15)" value="{{ $appliedPromo['code'] ?? '' }}" onchange="this.form.requestSubmit()">
             </form>
 
             <div class="basket_summary_total">
@@ -136,7 +135,6 @@
         </div>
     </section>
 
-    <!-- Модалка оформления заказа в стиле Bono Dono -->
     <div class="modal_overlay" id="checkout_modal">
         <div class="modal_box">
             <button class="modal_close" onclick="document.getElementById('checkout_modal').style.display = 'none';">✕</button>
@@ -144,9 +142,9 @@
 
             <form action="{{ route('cart.checkout') }}" method="POST">
                 @csrf
-                <input class="modal_input" type="text" name="customer_name" placeholder="Имя получателя *" value="{{ Auth::check() ? Auth::user()->name : '' }}" required>
-                <input class="modal_input" type="tel" name="customer_phone" placeholder="Телефон *" value="{{ Auth::check() ? Auth::user()->phone : '' }}" required>
-                <input class="modal_input" type="email" name="customer_email" placeholder="Email для получения *" value="{{ Auth::check() ? Auth::user()->email : '' }}" required>
+                <input class="modal_input" type="text" name="customer_name" maxlength="255" placeholder="Имя получателя *" value="{{ Auth::check() ? Auth::user()->name : '' }}" required>
+                <input class="modal_input" type="tel" name="customer_phone" maxlength="30" data-format="delivery-phone" placeholder="Телефон *" value="{{ Auth::check() ? Auth::user()->phone : '' }}" required>
+                <input class="modal_input" type="email" name="customer_email" maxlength="255" placeholder="Email для получения *" value="{{ Auth::check() ? Auth::user()->email : '' }}" required>
 
                 <div class="modal_radio_group">
                     <label class="modal_radio_label">
@@ -160,7 +158,7 @@
                 </div>
 
                 <div id="delivery_address_box" style="display: none;">
-                    <input class="modal_input" type="text" name="delivery_address" placeholder="Адрес доставки (город, улица, дом)">
+                    <input class="modal_input" type="text" name="delivery_address" maxlength="500" placeholder="Адрес доставки (город, улица, дом)">
                 </div>
 
                 @auth

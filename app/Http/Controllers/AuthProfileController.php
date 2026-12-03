@@ -30,7 +30,6 @@ class AuthProfileController extends Controller
             'email.required' => 'Введите email или имя пользователя.',
         ]);
 
-        // Allow login by email or phone/name
         $fieldType = filter_var($request->email, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
 
         if (Auth::attempt([$fieldType => $request->email, 'password' => $request->password])) {
@@ -78,7 +77,7 @@ class AuthProfileController extends Controller
             'email' => $request->email,
             'phone' => $request->phone,
             'password' => $request->password,
-            'bonus_balance' => 500, // 500 welcome bonuses
+            'bonus_balance' => 500,
             'is_admin' => false,
         ]);
 

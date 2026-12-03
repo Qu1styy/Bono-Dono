@@ -247,7 +247,6 @@
     max-width: 1440px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    /*border: 1px solid #D9D9D9;*/
     border-radius: 15px;
     margin: 0 auto;
     gap: 20px;

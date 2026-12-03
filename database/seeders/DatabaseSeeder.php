@@ -15,7 +15,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Admin user & Test user
         $admin = User::create([
             'name' => 'Администратор',
             'last_name' => 'Bono Dono',
@@ -36,7 +35,6 @@ class DatabaseSeeder extends Seeder
             'is_admin' => false,
         ]);
 
-        // Categories
         $catGirl = Category::create(['name' => 'Девушке', 'slug' => 'devushke']);
         $catMan = Category::create(['name' => 'Мужчине', 'slug' => 'muzhchine']);
         $catTwo = Category::create(['name' => 'Для двоих', 'slug' => 'dlya-dvoih']);
@@ -44,7 +42,6 @@ class DatabaseSeeder extends Seeder
         $catKid = Category::create(['name' => 'Ребёнку', 'slug' => 'rebyonku']);
         $catSets = Category::create(['name' => 'Наборы', 'slug' => 'nabory']);
 
-        // Products
         $p1 = Product::create([
             'category_id' => $catTwo->id,
             'title' => 'Лошадиные истории',
@@ -129,7 +126,6 @@ class DatabaseSeeder extends Seeder
             'is_promo' => true,
         ]);
 
-        // Promocodes
         Promocode::create([
             'code' => 'BONO15',
             'discount_percent' => 15,
@@ -142,7 +138,6 @@ class DatabaseSeeder extends Seeder
             'is_active' => true,
         ]);
 
-        // Reviews
         Review::create([
             'product_id' => $p1->id,
             'user_id' => $user->id,
@@ -159,7 +154,6 @@ class DatabaseSeeder extends Seeder
             'text' => 'Безумно красиво и романтично! Фотографии получились просто сказочные. Обязательно повторим весной.',
         ]);
 
-        // News
         News::create([
             'title' => 'График работы в новогодние праздники',
             'content' => '1, 2 и 7 января у пунктов выдачи Bono-Dono выходные дни. Электронные сертификаты на сайте отправляются круглосуточно и без перерывов!',

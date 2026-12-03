@@ -144,7 +144,6 @@ class CartController extends Controller
         $bonusDiscount = 0;
 
         if ($appliedPromo && $total > 0) {
-            // Проверяем код ещё раз: его могли использовать в другой сессии.
             $promo = Promocode::where('code', $appliedPromo['code'])
                 ->where('is_active', true)
                 ->first();
@@ -213,14 +212,12 @@ class CartController extends Controller
             $user->save();
         }
 
-        // Add 5% bonus to user balance if logged in
         if (Auth::check()) {
             $earnedBonuses = (int)round($finalTotal * 0.05);
             $user->bonus_balance += $earnedBonuses;
             $user->save();
         }
 
-        // Clear cart and promo
         session()->forget(['cart', 'applied_promo']);
 
         return redirect()->route('order.success', $order->id);

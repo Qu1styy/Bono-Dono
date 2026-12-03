@@ -60,6 +60,7 @@
 @include('partials.footer')
 
 @stack('scripts')
+<script src="{{ asset('src/js/validation.js') }}" defer></script>
 <script>
     document.querySelectorAll('.toast').forEach((toast) => {
         const removeToast = () => {

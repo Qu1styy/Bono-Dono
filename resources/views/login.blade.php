@@ -13,10 +13,10 @@
         <p class="login_text">Войдите в Bono-dono для доступа к своему профилю</p>
 
         <label for="login"></label>
-        <input class="login_form_input" placeholder="Логин или Email" id="login" name="email" type="text" value="{{ old('email') }}" required>
+        <input class="login_form_input" placeholder="Логин или Email" id="login" name="email" maxlength="255" type="text" value="{{ old('email') }}" required>
 
         <label for="password"></label>
-        <input class="login_form_input" placeholder="Пароль" id="password" name="password" type="password" required>
+        <input class="login_form_input" placeholder="Пароль" id="password" name="password" maxlength="255" type="password" required>
 
         <button type="submit" class="login_button" style="border: none; cursor: pointer; font-family: inherit;">
             Войти
