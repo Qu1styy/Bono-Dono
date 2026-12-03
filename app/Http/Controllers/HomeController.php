@@ -30,15 +30,15 @@ class HomeController extends Controller
         $query = Product::with('category');
 
         if ($request->filled('category')) {
-            $query->whereHas('category', function ($q) use ($request) {
-                $q->where('slug', $request->category);
+            $query->whereHas('category', function ($categoryQuery) use ($request) {
+                $categoryQuery->where('slug', $request->category);
             });
         }
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
+            $query->where(function ($searchQuery) use ($search) {
+                $searchQuery->where('title', 'like', "%{$search}%")
                   ->orWhere('subtitle', 'like', "%{$search}%")
                   ->orWhere('description', 'like', "%{$search}%");
             });
@@ -57,12 +57,21 @@ class HomeController extends Controller
 
     public function product($slug = null)
     {
-        $product = $slug ? Product::with(['category', 'reviews'])->where('slug', $slug)->first() : null;
+        $product = null;
+        if ($slug) {
+            $product = Product::with(['category', 'reviews'])->where('slug', $slug)->first();
+        }
+
         if (!$product) {
             $product = Product::with(['category', 'reviews'])->firstOrFail();
         }
 
-        $isWished = Auth::check() ? Wishlist::where('user_id', Auth::id())->where('product_id', $product->id)->exists() : false;
+        $isWished = false;
+        if (Auth::check()) {
+            $isWished = Wishlist::where('user_id', Auth::id())
+                ->where('product_id', $product->id)
+                ->exists();
+        }
 
         return view('product_card', compact('product', 'isWished'));
     }

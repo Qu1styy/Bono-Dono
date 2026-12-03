@@ -51,7 +51,7 @@
                 </div>
             </div>
         @empty
-            <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #8B8B8B;">
+            <div class="catalog_empty">
                 Ничего не найдено по вашему запросу.
             </div>
         @endforelse

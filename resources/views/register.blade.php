@@ -24,7 +24,7 @@
         <input class="register_form_input" placeholder="Пароль" id="password" name="password" maxlength="255" data-format="password" type="password" minlength="8" required>
         <input class="register_form_input" placeholder="Повторите пароль" id="password_confirmation" name="password_confirmation" maxlength="255" data-matches="password" type="password" minlength="8" required>
 
-        <button type="submit" class="register_button" style="border: none; cursor: pointer; font-family: inherit;">
+        <button type="submit" class="register_button">
             Зарегистрироваться
         </button>
 

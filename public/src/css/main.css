@@ -407,3 +407,24 @@ a{
         width: auto;
     }
 }
+
+.header_basket_button {
+    position: relative;
+}
+
+.header_basket_count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #FEBA00;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}

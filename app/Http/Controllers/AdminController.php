@@ -8,7 +8,6 @@ use App\Models\Category;
 use App\Models\Order;
 use App\Models\News;
 use App\Models\Promocode;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
@@ -16,10 +15,6 @@ class AdminController extends Controller
 {
     public function index()
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
         $products = Product::with('category')->orderByDesc('id')->get();
         $orders = Order::with('items.product')->orderByDesc('id')->get();
         $news = News::orderByDesc('id')->get();
@@ -31,11 +26,7 @@ class AdminController extends Controller
 
     public function storeProduct(Request $request)
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
-        $request->validate([
+        $data = $request->validate([
             'title' => 'required|string|min:2|max:255',
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|numeric|min:0',
@@ -46,19 +37,17 @@ class AdminController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-        $slug = Str::slug($request->title);
-        $count = Product::where('slug', 'like', "{$slug}%")->count();
-        if ($count > 0) {
-            $slug .= '-' . ($count + 1);
+        $slug = Str::slug($data['title']);
+        $matchingSlugs = Product::where('slug', 'like', $slug . '%')->count();
+        if ($matchingSlugs > 0) {
+            $slug = $slug . '-' . ($matchingSlugs + 1);
         }
 
         $imagePath = 'src/img/horse.png';
         if ($request->hasFile('image')) {
             $imageDirectory = public_path('uploads/products');
 
-            if (!File::exists($imageDirectory)) {
-                File::makeDirectory($imageDirectory, 0755, true);
-            }
+            File::ensureDirectoryExists($imageDirectory);
 
             $image = $request->file('image');
             $imageName = Str::uuid() . '.' . $image->getClientOriginalExtension();
@@ -67,15 +56,15 @@ class AdminController extends Controller
         }
 
         Product::create([
-            'category_id' => $request->category_id,
-            'title' => $request->title,
+            'category_id' => $data['category_id'],
+            'title' => $data['title'],
             'slug' => $slug,
-            'subtitle' => $request->subtitle,
-            'description' => $request->description,
-            'price' => $request->price,
+            'subtitle' => $data['subtitle'] ?? null,
+            'description' => $data['description'],
+            'price' => $data['price'],
             'image' => $imagePath,
-            'people_count' => $request->people_count,
-            'duration' => $request->duration,
+            'people_count' => $data['people_count'] ?? null,
+            'duration' => $data['duration'] ?? null,
             'is_popular' => $request->has('is_popular'),
             'is_promo' => $request->has('is_promo'),
         ]);
@@ -85,20 +74,12 @@ class AdminController extends Controller
 
     public function deleteProduct($id)
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
         Product::destroy($id);
         return redirect()->route('admin.index')->with('success', 'Товар удален.');
     }
 
     public function storeNews(Request $request)
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
         $request->validate([
             'title' => 'required|string|min:2|max:255',
             'content' => 'required|string|min:10|max:10000',
@@ -116,20 +97,12 @@ class AdminController extends Controller
 
     public function deleteNews($id)
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
         News::destroy($id);
         return redirect()->route('admin.index')->with('success', 'Новость удалена.');
     }
 
     public function updateOrderStatus(Request $request, $id)
     {
-        if (!Auth::check() || !Auth::user()->is_admin) {
-            return redirect()->route('403');
-        }
-
         $order = Order::findOrFail($id);
         $request->validate([
             'status' => 'required|string|in:new,processing,completed,cancelled',

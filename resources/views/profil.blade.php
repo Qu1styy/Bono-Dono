@@ -4,34 +4,10 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('src/css/profil.css') }}">
-    <style>
-        .profile_extra_block {
-            border: 1px solid #d9d9d9;
-            border-radius: 15px;
-            padding: 25px;
-            box-sizing: border-box;
-            background: #fff;
-        }
-        .orders_table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-            margin-top: 15px;
-        }
-        .orders_table th, .orders_table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
-        }
-        .orders_table th {
-            color: #8B8B8B;
-            font-weight: normal;
-        }
-    </style>
 @endpush
 
 @section('content')
-    <form id="profile_update_form" action="{{ route('profil.update') }}" method="POST" style="display: none;">
+    <form id="profile_update_form" action="{{ route('profil.update') }}" method="POST" hidden>
         @csrf
     </form>
 
@@ -70,10 +46,10 @@
                 <div class="profile_details_block_info">
                     <h3 class="profile_details_block_info_title">{{ number_format($user->bonus_balance, 0, '', ' ') }} бонусов</h3>
                     <p class="profile_details_block_text">Копите 5% с покупок или введите подарочный код</p>
-                    <form action="{{ route('profil.bonus') }}" method="POST" style="display: flex; gap: 8px; margin-top: 5px;">
+                    <form action="{{ route('profil.bonus') }}" method="POST" class="profile_bonus_form">
                         @csrf
-                        <input class="form_label_input" type="text" name="bonus_code" maxlength="50" data-format="code" placeholder="Код (BONUS500)" style="height: 38px; font-size: 13px;" required>
-                        <button type="submit" class="button" style="height: 38px; width: 42px; flex-shrink: 0; font-size: 13px; font-weight: bold;">+</button>
+                        <input class="form_label_input profile_bonus_input" type="text" name="bonus_code" maxlength="50" data-format="code" placeholder="Код (BONUS500)" required>
+                        <button type="submit" class="button profile_bonus_button">+</button>
                     </form>
                 </div>
             </div>
@@ -87,7 +63,7 @@
                     <label for="old_password" class="form_label form_label_password">
                         <input placeholder="Введите текущий пароль" type="password" id="old_password" name="old_password" maxlength="255" class="form_label_input" required>
                     </label>
-                    <button type="submit" id="change_password_desktop" class="form_label form_label_button desktop form_label_input form_label_input_button" style="border: none;">
+                    <button type="submit" id="change_password_desktop" class="form_label form_label_button desktop form_label_input form_label_input_button profile_submit_button">
                         Сменить пароль
                     </button>
                     <label for="new_password" class="form_label form_label_password">
@@ -96,19 +72,19 @@
                     <label for="new_rel_password" class="form_label form_label_password">
                         <input placeholder="Повторите пароль" type="password" id="new_rel_password" name="new_rel_password" maxlength="255" data-matches="new_password" class="form_label_input" required>
                     </label>
-                    <button type="submit" id="change_password_mobile" class="form_label form_label_button mobile form_label_input form_label_input_button" style="border: none;">
+                    <button type="submit" id="change_password_mobile" class="form_label form_label_button mobile form_label_input form_label_input_button profile_submit_button">
                         Сменить пароль
                     </button>
                 </form>
             </div>
 
-            <div class="profile_details_block_item" style="justify-content: center; gap: 15px;">
-                <button form="profile_update_form" type="submit" class="form_label form_label_button desktop form_label_input form_label_input_button" style="border: none; width: 100%;">
+            <div class="profile_details_block_item profile_account_actions">
+                <button form="profile_update_form" type="submit" class="form_label form_label_button desktop form_label_input form_label_input_button profile_save_button">
                     Сохранить данные
                 </button>
-                <form action="{{ route('logout') }}" method="POST" style="width: 100%;">
+                <form action="{{ route('logout') }}" method="POST" class="profile_logout_form">
                     @csrf
-                    <button type="submit" class="button" style="width: 100%; height: 45px; border-radius: 15px; font-size: 14px; font-weight: bold; border: 1px solid #d9d9d9;">
+                    <button type="submit" class="button profile_logout_button">
                         Выйти из аккаунта
                     </button>
                 </form>
@@ -117,8 +93,8 @@
 
         @if($orders->isNotEmpty())
             <div class="profile_extra_block">
-                <h2 style="font-size: 20px; text-align: center; margin-bottom: 10px;">История заказов</h2>
-                <div style="overflow-x: auto;">
+                <h2 class="profile_orders_heading">История заказов</h2>
+                <div class="profile_orders_scroll">
                     <table class="orders_table">
                         <thead>
                             <tr>
@@ -141,9 +117,9 @@
                                         @endforeach
                                     </td>
                                     <td>{{ $o->certificate_type === 'gift_box' ? 'Подарочный бокс' : 'Электронный' }}</td>
-                                    <td><strong style="color: #FEBA00;">{{ number_format($o->total_price, 0, '', ' ') }} ₽</strong></td>
+                                    <td><strong class="profile_order_total">{{ number_format($o->total_price, 0, '', ' ') }} ₽</strong></td>
                                     <td>
-                                        <span style="font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid #d9d9d9;">
+                                        <span class="profile_order_status">
                                             {{ $o->status === 'new' ? 'Новый' : ($o->status === 'completed' ? 'Выполнен' : $o->status) }}
                                         </span>
                                     </td>
@@ -157,17 +133,17 @@
 
         @if($wishlists->isNotEmpty())
             <div class="profile_extra_block">
-                <h2 style="font-size: 20px; text-align: center; margin-bottom: 20px;">Избранные подарки</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                <h2 class="profile_wishlist_heading">Избранные подарки</h2>
+                <div class="profile_wishlist_grid">
                     @foreach($wishlists as $w)
                         @if($w->product)
-                            <div style="border: 1px solid #d9d9d9; border-radius: 15px; padding: 15px; text-align: center;">
+                            <div class="profile_wishlist_item">
                                 <a href="{{ route('product', $w->product->slug) }}">
-                                    <img src="{{ asset($w->product->image) }}" alt="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 8px;">
-                                    <p style="font-weight: bold; font-size: 14px; margin-bottom: 5px;">{{ $w->product->title }}</p>
+                                    <img src="{{ asset($w->product->image) }}" alt="" class="profile_wishlist_image">
+                                    <p class="profile_wishlist_title">{{ $w->product->title }}</p>
                                 </a>
-                                <p style="color: #FEBA00; font-weight: bold; margin-bottom: 8px;">{{ number_format($w->product->price, 0, '', ' ') }} ₽</p>
-                                <a class="catalog_card_button" href="{{ route('product', $w->product->slug) }}" style="display: inline-block; padding: 6px 16px; font-size: 12px;">Подробнее</a>
+                                <p class="profile_wishlist_price">{{ number_format($w->product->price, 0, '', ' ') }} ₽</p>
+                                <a class="catalog_card_button profile_wishlist_link" href="{{ route('product', $w->product->slug) }}">Подробнее</a>
                             </div>
                         @endif
                     @endforeach

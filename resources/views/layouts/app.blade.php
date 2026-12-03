@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="{{ asset('src/css/main.css') }}">
     @stack('styles')
 </head>
-<body>
+<body @hasSection("body-class") class="@yield('body-class')" @endif>
 
 @include('partials.header')
 
@@ -47,7 +47,9 @@
                     {{ $toast['type'] === 'success' ? '✓' : ($toast['type'] === 'error' ? '!' : 'i') }}
                 </span>
                 <span class="toast__message">{{ $toast['message'] }}</span>
-                <button class="toast__close" type="button" aria-label="Закрыть">×</button>
+                @sectionMissing('without-scripts')
+                    <button class="toast__close" type="button" aria-label="Закрыть">×</button>
+                @endif
             </div>
         @endforeach
     </div>
@@ -59,6 +61,7 @@
 
 @include('partials.footer')
 
+@sectionMissing('without-scripts')
 @stack('scripts')
 <script src="{{ asset('src/js/validation.js') }}" defer></script>
 <script>
@@ -72,5 +75,6 @@
         setTimeout(removeToast, 3000);
     });
 </script>
+@endif
 </body>
 </html>

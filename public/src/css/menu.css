@@ -23,3 +23,8 @@
     color: #FFFFFF;
     border-color: #FEBA00;
 }
+
+.menu_admin_link {
+    color: #FEBA00;
+    font-weight: bold;
+}

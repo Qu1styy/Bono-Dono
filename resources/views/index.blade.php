@@ -13,7 +13,7 @@
         </button>
 
         <div class="promo_slides">
-            <article class="promo_slide promo_slide_active" style="--promo-background: url('{{ asset('src/img/promo2.svg') }}');">
+            <article class="promo_slide promo_slide_active promo_slide_horse">
                 <div class="promo_content">
                     <div class="promo_text">
                         <p class="promo_text_var-1">Акция “НЕобычный подарок”</p>
@@ -24,7 +24,7 @@
                 </div>
             </article>
 
-            <article class="promo_slide promo_slide_gifts" style="--promo-background: url('{{ asset('src/img/promo-gifts.png') }}');">
+            <article class="promo_slide promo_slide_gifts">
                 <div class="promo_content">
                     <div class="promo_text">
                         <p class="promo_text_var-1">Подарок для двоих</p>

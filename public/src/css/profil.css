@@ -130,3 +130,138 @@
         display: none;
     }
 }
+
+.profile_extra_block {
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 25px;
+    box-sizing: border-box;
+    background: #fff;
+}
+.orders_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin-top: 15px;
+}
+.orders_table th, .orders_table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+.orders_table th {
+    color: #8B8B8B;
+    font-weight: normal;
+}
+
+.profile_bonus_form {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.profile_bonus_input {
+    height: 38px;
+    font-size: 13px;
+}
+
+.profile_bonus_button {
+    height: 38px;
+    width: 42px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.profile_submit_button {
+    border: none;
+}
+
+.profile_account_actions {
+    justify-content: center;
+    gap: 15px;
+}
+
+.profile_save_button {
+    border: none;
+    width: 100%;
+}
+
+.profile_logout_form {
+    width: 100%;
+}
+
+.profile_logout_button {
+    width: 100%;
+    height: 45px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #d9d9d9;
+}
+
+.profile_orders_heading {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile_orders_scroll {
+    overflow-x: auto;
+}
+
+.profile_order_total {
+    color: #FEBA00;
+}
+
+.profile_order_status {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #d9d9d9;
+}
+
+.profile_wishlist_heading {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile_wishlist_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.profile_wishlist_item {
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+}
+
+.profile_wishlist_image {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.profile_wishlist_title {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.profile_wishlist_price {
+    color: #FEBA00;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.profile_wishlist_link {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 12px;
+}

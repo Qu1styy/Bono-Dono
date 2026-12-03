@@ -128,3 +128,10 @@
         width: 100%;
     }
 }
+
+.catalog_empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #8B8B8B;
+}

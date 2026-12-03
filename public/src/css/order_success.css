@@ -1,0 +1,59 @@
+.order_success_box {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.order_success_title {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #222;
+}
+.order_details_list {
+    margin: 30px 0;
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: left;
+}
+.order_details_row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 15px;
+}
+.order_details_row:last-child {
+    border-bottom: none;
+}
+
+.order_confirmation_note {
+    color: #8B8B8B;
+    font-size: 15px;
+}
+
+.order_discount_value {
+    color: #27ae60;
+}
+
+.order_total_row {
+    border-top: 1px solid #d9d9d9;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.order_total_value {
+    color: #FEBA00;
+}
+
+.order_home_button {
+    display: inline-flex;
+    width: auto;
+    padding: 0 40px;
+    margin: 0 auto;
+}

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Новости')
+@section('without-scripts', 'true')
+@section('body-class', 'news_page')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('src/css/news.css') }}">
@@ -22,7 +24,7 @@
                 <p class="news_card_date_date">{{ $item->published_at ? date('d.m.Y', strtotime($item->published_at)) : '27 декабря 2025' }}</p>
             </div>
         @empty
-            <p style="text-align: center; color: #8B8B8B; width: 100%; grid-column: 1 / -1;">Новостей пока нет.</p>
+            <p class="news_empty">Новостей пока нет.</p>
         @endforelse
     </section>
 @endsection

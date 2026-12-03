@@ -26,7 +26,7 @@
             <a class="menu_page_link" href="{{ route('register') }}">Регистрация</a>
         @else
             @if(Auth::user()->is_admin)
-                <a class="menu_page_link" href="{{ route('admin.index') }}" style="color: #FEBA00; font-weight: bold;">Панель администратора</a>
+                <a class="menu_page_link menu_admin_link" href="{{ route('admin.index') }}">Панель администратора</a>
             @endif
         @endguest
         <a class="menu_page_link" href="tel:+78002503362">Позвонить в поддержку</a>

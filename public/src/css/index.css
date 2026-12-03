@@ -326,13 +326,6 @@
     flex-direction: column;
     justify-content: center;
     background: linear-gradient(160deg, #fffdf7, #fff);
-    box-shadow: 0 8px 20px rgba(48, 37, 10, .07);
-    transition: transform .25s ease, box-shadow .25s ease;
-}
-
-.news_content_card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 28px rgba(48, 37, 10, .12);
 }
 
 .news_content_card_name{
@@ -510,4 +503,12 @@
     .footer_content{
         grid-template-columns: repeat(1, 1fr);
     }
+}
+
+.promo_slide_horse {
+    --promo-background: url('../img/promo2.svg');
+}
+
+.promo_slide_gifts {
+    --promo-background: url('../img/promo-gifts.png');
 }

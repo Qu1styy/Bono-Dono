@@ -4,25 +4,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!fields.length) continue;
 
         form.noValidate = true;
+        function clearErrors() {
+            for (const field of fields) {
+                field.setCustomValidity('');
+            }
+        }
+
         form.addEventListener('submit', (event) => {
-            for (const field of fields) field.setCustomValidity('');
+            clearErrors();
 
-            const firstInvalid = fields.find((field) => {
-                if (!field.willValidate) return false;
+            for (const field of fields) {
+                if (!field.willValidate) continue;
+
                 const message = validationMessage(field);
-                field.setCustomValidity(message);
-                return Boolean(message);
-            });
-
-            if (firstInvalid) {
-                event.preventDefault();
-                firstInvalid.reportValidity();
+                if (message) {
+                    field.setCustomValidity(message);
+                    event.preventDefault();
+                    field.reportValidity();
+                    break;
+                }
             }
         });
-
-        const clearErrors = () => {
-            for (const field of fields) field.setCustomValidity('');
-        };
 
         for (const field of fields) {
             field.addEventListener('input', clearErrors);

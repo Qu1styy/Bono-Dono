@@ -4,131 +4,6 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('src/css/product_card.css') }}">
-    <style>
-        .description_price_header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-        .btn-wishlist {
-            background: none;
-            border: 1px solid #d9d9d9;
-            border-radius: 10px;
-            width: 38px;
-            height: 38px;
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d9d9d9;
-            transition: 0.2s;
-        }
-        .btn-wishlist.active, .btn-wishlist:hover {
-            color: #FEBA00;
-            border-color: #FEBA00;
-        }
-        .reviews_block {
-            width: 90%;
-            margin: 40px auto;
-            border: 1px solid #d9d9d9;
-            border-radius: 15px;
-            padding: 30px;
-            box-sizing: border-box;
-        }
-        .reviews_header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-        }
-        .reviews_title {
-            font-size: 24px;
-        }
-        .btn_add_review {
-            padding: 10px 20px;
-            background: #FEBA00;
-            color: white;
-            border: 1px solid #d9d9d9;
-            border-radius: 10px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-        .btn_add_review:hover {
-            background: white;
-            color: #FEBA00;
-        }
-        .review_item {
-            border-bottom: 1px solid #eee;
-            padding: 15px 0;
-        }
-        .review_item:last-child {
-            border-bottom: none;
-        }
-        .review_author_row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-        .review_stars {
-            color: #FEBA00;
-        }
-        .review_text {
-            color: #666;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-        .modal_overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.4);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal_box {
-            background: white;
-            border: 1px solid #d9d9d9;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 500px;
-            padding: 30px;
-            box-sizing: border-box;
-            position: relative;
-        }
-        .modal_close {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: none;
-            border: none;
-            font-size: 20px;
-            cursor: pointer;
-            color: #888;
-        }
-        .modal_input, .modal_select, .modal_textarea {
-            width: 100%;
-            border: 1px solid #d9d9d9;
-            border-radius: 10px;
-            padding: 10px 15px;
-            font-size: 14px;
-            font-family: inherit;
-            margin-bottom: 15px;
-            box-sizing: border-box;
-            outline: none;
-        }
-        .modal_textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
-    </style>
 @endpush
 
 @section('content')
@@ -154,7 +29,7 @@
                         <p class="description_price_name">{{ $product->title }}</p>
                         <p class="description_price_subtitle">{{ $product->subtitle }}</p>
                     </div>
-                    <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST" style="margin: 0;">
+                    <form action="{{ route('wishlist.toggle', $product->id) }}" method="POST" class="product_action_form">
                         @csrf
                         <button type="submit" class="btn-wishlist {{ $isWished ? 'active' : '' }}" title="В избранное">
                             ♥
@@ -168,9 +43,9 @@
                     <p>{{ $product->people_count }}</p>
                     <p>{{ $product->duration }}</p>
                 </div>
-                <form action="{{ route('cart.add', $product->id) }}" method="POST" style="margin: 0;">
+                <form action="{{ route('cart.add', $product->id) }}" method="POST" class="product_action_form">
                     @csrf
-                    <button type="submit" style="width: 100%; height: 40px; background-color: #FEBA00; color: #FFFFFF; border-radius: 15px; border: 1px solid #d9d9d9; display: flex; justify-content: center; align-items: center; cursor: pointer; font-family: inherit; font-size: 16px; transition: 0.3s;">
+                    <button type="submit" class="product_add_button">
                         Купить
                     </button>
                 </form>
@@ -181,7 +56,7 @@
     <section class="reviews_block">
         <div class="reviews_header">
             <p class="reviews_title">Отзывы ({{ $product->reviews->count() }})</p>
-            <button type="button" class="btn_add_review" onclick="document.getElementById('review_modal').style.display = 'flex';">
+            <button type="button" class="btn_add_review" onclick="document.getElementById('review_modal').classList.add('modal_overlay_open');">
                 Написать отзыв
             </button>
         </div>
@@ -199,14 +74,14 @@
                 <p class="review_text">{{ $r->text }}</p>
             </div>
         @empty
-            <p style="color: #8B8B8B; font-size: 14px;">Пока нет отзывов. Станьте первым!</p>
+            <p class="reviews_empty">Пока нет отзывов. Станьте первым!</p>
         @endforelse
     </section>
 
     <div class="modal_overlay" id="review_modal">
         <div class="modal_box">
-            <button class="modal_close" onclick="document.getElementById('review_modal').style.display = 'none';">✕</button>
-            <h3 style="font-size: 20px; margin-bottom: 20px;">Оставить отзыв</h3>
+            <button class="modal_close" onclick="document.getElementById('review_modal').classList.remove('modal_overlay_open');">✕</button>
+            <h3 class="modal_heading">Оставить отзыв</h3>
             <form action="{{ route('review.store', $product->id) }}" method="POST">
                 @csrf
                 <input class="modal_input" type="text" name="author_name" maxlength="255" placeholder="Ваше имя *" value="{{ Auth::check() ? Auth::user()->name : '' }}" required>
@@ -218,7 +93,7 @@
                     <option value="1">Оценка: 1 из 5 ★</option>
                 </select>
                 <textarea class="modal_textarea" name="text" minlength="3" maxlength="2000" placeholder="Ваш отзыв о впечатлении..." required></textarea>
-                <button type="submit" class="btn_add_review" style="width: 100%; height: 44px;">Отправить</button>
+                <button type="submit" class="btn_add_review review_submit">Отправить</button>
             </form>
         </div>
     </div>

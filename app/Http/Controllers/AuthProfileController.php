@@ -24,15 +24,11 @@ class AuthProfileController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|string|max:255',
+            'email' => 'required|email:rfc|max:255',
             'password' => 'required|string|max:255',
-        ], [
-            'email.required' => 'Введите email или имя пользователя.',
         ]);
 
-        $fieldType = filter_var($request->email, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
-
-        if (Auth::attempt([$fieldType => $request->email, 'password' => $request->password])) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended(route('profil'))->with('success', 'С возвращением!');
         }

@@ -4,65 +4,6 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('src/css/basket.css') }}">
-    <style>
-        .modal_overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.4);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal_box {
-            background: white;
-            border: 1px solid #d9d9d9;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 480px;
-            padding: 30px;
-            box-sizing: border-box;
-            position: relative;
-        }
-        .modal_close {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: none;
-            border: none;
-            font-size: 20px;
-            cursor: pointer;
-            color: #888;
-        }
-        .modal_input {
-            width: 100%;
-            height: 44px;
-            border: 1px solid #d9d9d9;
-            border-radius: 10px;
-            padding: 0 14px;
-            font-size: 14px;
-            font-family: inherit;
-            margin-bottom: 12px;
-            box-sizing: border-box;
-            outline: none;
-        }
-        .modal_radio_group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 15px;
-            font-size: 14px;
-        }
-        .modal_radio_label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-    </style>
 @endpush
 
 @section('content')
@@ -86,17 +27,17 @@
                     </div>
                     <div class="basket_item_actions">
                         <p class="basket_item_price">{{ number_format($item->subtotal, 0, '', ' ') }} ₽</p>
-                        <form action="{{ route('cart.remove', $item->id) }}" method="POST" style="margin: 0;">
+                        <form action="{{ route('cart.remove', $item->id) }}" method="POST" class="basket_action_form">
                             @csrf
-                            <button type="submit" class="basket_item_remove" style="background: none; border: 1px solid #d9d9d9; cursor: pointer; font-family: inherit;">
+                            <button type="submit" class="basket_item_remove">
                                 Удалить
                             </button>
                         </form>
                     </div>
                 </div>
             @empty
-                <div class="basket_item" style="justify-content: center; padding: 40px;">
-                    <p style="color: #8B8B8B;">В вашей корзине пока пусто.</p>
+                <div class="basket_item basket_item_empty">
+                    <p class="basket_item_empty_text">В вашей корзине пока пусто.</p>
                 </div>
             @endforelse
         </div>
@@ -112,7 +53,7 @@
                 <p>-{{ number_format($discountAmount, 0, '', ' ') }} ₽</p>
             </div>
 
-            <form action="{{ route('cart.promo') }}" method="POST" style="margin: 0;">
+            <form action="{{ route('cart.promo') }}" method="POST" class="basket_promo_form">
                 @csrf
                 <label for="promo_code"></label>
                 <input class="basket_summary_input" id="promo_code" name="promo_code" required maxlength="50" data-format="code" type="text" placeholder="Промокод (BONO15)" value="{{ $appliedPromo['code'] ?? '' }}" onchange="this.form.requestSubmit()">
@@ -124,7 +65,7 @@
             </div>
 
             @if(count($items) > 0)
-                <button type="button" class="basket_summary_button" onclick="document.getElementById('checkout_modal').style.display = 'flex';" style="cursor: pointer; font-family: inherit;">
+                <button type="button" class="basket_summary_button" onclick="document.getElementById('checkout_modal').classList.add('modal_overlay_open');">
                     Оформить заказ
                 </button>
             @else
@@ -137,8 +78,8 @@
 
     <div class="modal_overlay" id="checkout_modal">
         <div class="modal_box">
-            <button class="modal_close" onclick="document.getElementById('checkout_modal').style.display = 'none';">✕</button>
-            <h3 style="font-size: 20px; margin-bottom: 20px;">Оформление заказа</h3>
+            <button class="modal_close" onclick="document.getElementById('checkout_modal').classList.remove('modal_overlay_open');">✕</button>
+            <h3 class="modal_heading">Оформление заказа</h3>
 
             <form action="{{ route('cart.checkout') }}" method="POST">
                 @csrf
@@ -148,16 +89,16 @@
 
                 <div class="modal_radio_group">
                     <label class="modal_radio_label">
-                        <input type="radio" name="certificate_type" value="electronic" checked onchange="document.getElementById('delivery_address_box').style.display = 'none';">
+                        <input type="radio" name="certificate_type" value="electronic" checked onchange="document.getElementById('delivery_address_box').hidden = true;">
                         <span>Электронный сертификат (на Email)</span>
                     </label>
                     <label class="modal_radio_label">
-                        <input type="radio" name="certificate_type" value="gift_box" onchange="document.getElementById('delivery_address_box').style.display = 'block';">
+                        <input type="radio" name="certificate_type" value="gift_box" onchange="document.getElementById('delivery_address_box').hidden = false;">
                         <span>В подарочной коробке (курьером)</span>
                     </label>
                 </div>
 
-                <div id="delivery_address_box" style="display: none;">
+                <div id="delivery_address_box" hidden>
                     <input class="modal_input" type="text" name="delivery_address" maxlength="500" placeholder="Адрес доставки (город, улица, дом)">
                 </div>
 
@@ -170,7 +111,7 @@
                     @endif
                 @endauth
 
-                <button type="submit" class="basket_summary_button" style="cursor: pointer; font-family: inherit; margin-top: 10px;">
+                <button type="submit" class="basket_summary_button basket_checkout_submit">
                     Подтвердить и оплатить ({{ number_format($finalTotal, 0, '', ' ') }} ₽)
                 </button>
             </form>

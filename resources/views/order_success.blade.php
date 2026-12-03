@@ -4,40 +4,7 @@
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('src/css/basket.css') }}">
-    <style>
-        .order_success_box {
-            width: 90%;
-            max-width: 800px;
-            margin: 40px auto;
-            border: 1px solid #d9d9d9;
-            border-radius: 15px;
-            padding: 40px 30px;
-            text-align: center;
-            box-sizing: border-box;
-        }
-        .order_success_title {
-            font-size: 26px;
-            margin-bottom: 15px;
-            color: #222;
-        }
-        .order_details_list {
-            margin: 30px 0;
-            border: 1px solid #E5E5E5;
-            border-radius: 12px;
-            padding: 20px;
-            text-align: left;
-        }
-        .order_details_row {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px solid #f0f0f0;
-            font-size: 15px;
-        }
-        .order_details_row:last-child {
-            border-bottom: none;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('src/css/order_success.css') }}">
 @endpush
 
 @section('content')
@@ -50,7 +17,7 @@
 
     <section class="order_success_box">
         <h1 class="order_success_title">Спасибо за ваш заказ #{{ $order->id }}!</h1>
-        <p style="color: #8B8B8B; font-size: 15px;">Мы отправили подтверждение на <strong>{{ $order->customer_email }}</strong>.</p>
+        <p class="order_confirmation_note">Мы отправили подтверждение на <strong>{{ $order->customer_email }}</strong>.</p>
 
         <div class="order_details_list">
             <div class="order_details_row">
@@ -78,18 +45,18 @@
                 </div>
             @endforeach
             @if($order->promo_code)
-                <div class="order_details_row" style="color: #27ae60;">
+                <div class="order_details_row order_discount_value">
                     <span>Скидка по промокоду ({{ $order->promo_code }}):</span>
                     <span>-{{ number_format($order->discount_amount, 0, '', ' ') }} ₽</span>
                 </div>
             @endif
-            <div class="order_details_row" style="border-top: 1px solid #d9d9d9; margin-top: 10px; font-weight: bold; font-size: 18px;">
+            <div class="order_details_row order_total_row">
                 <span>Итого к оплате:</span>
-                <span style="color: #FEBA00;">{{ number_format($order->total_price, 0, '', ' ') }} ₽</span>
+                <span class="order_total_value">{{ number_format($order->total_price, 0, '', ' ') }} ₽</span>
             </div>
         </div>
 
-        <a class="basket_summary_button" href="{{ route('home') }}" style="display: inline-flex; width: auto; padding: 0 40px; margin: 0 auto;">
+        <a class="basket_summary_button order_home_button" href="{{ route('home') }}">
             На главную
         </a>
     </section>

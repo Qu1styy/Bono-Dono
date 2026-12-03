@@ -31,7 +31,7 @@
                 <p class="city_card_name">{{ $c['name'] }}</p>
                 <p class="city_card_info">{{ $c['info'] }}</p>
             </a>
-            <form id="city_form_{{ $idx }}" action="{{ route('city') }}" method="POST" style="display: none;">
+            <form id="city_form_{{ $idx }}" action="{{ route('city') }}" method="POST" hidden>
                 @csrf
                 <input type="hidden" name="city" value="{{ $c['name'] }}">
             </form>

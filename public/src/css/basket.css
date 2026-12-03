@@ -166,3 +166,103 @@
     height: 16px;
     accent-color: #FEBA00;
 }
+
+.modal_overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal_box {
+    background: white;
+    border: 1px solid #d9d9d9;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 480px;
+    padding: 30px;
+    box-sizing: border-box;
+    position: relative;
+}
+.modal_close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #888;
+}
+.modal_input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: inherit;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    outline: none;
+}
+.modal_radio_group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.modal_radio_label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.basket_action_form {
+    margin: 0;
+}
+
+.basket_item_actions .basket_item_remove {
+    background: none;
+    border: 1px solid #d9d9d9;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.basket_item_empty {
+    justify-content: center;
+    padding: 40px;
+}
+
+.basket_item_empty_text {
+    color: #8B8B8B;
+}
+
+.basket_promo_form {
+    margin: 0;
+}
+
+.basket_summary_button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal_heading {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.basket_checkout_submit {
+    margin-top: 10px;
+}
+
+.modal_overlay_open {
+    display: flex;
+}

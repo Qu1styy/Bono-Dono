@@ -7,7 +7,6 @@ use App\Models\Product;
 use App\Models\Promocode;
 use App\Models\Order;
 use App\Models\OrderItem;
-use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class CartController extends Controller
@@ -140,8 +139,8 @@ class CartController extends Controller
         $appliedPromo = session()->get('applied_promo');
         $discountAmount = 0;
         $promoCode = null;
-        $promo = null;
         $bonusDiscount = 0;
+        $user = Auth::user();
 
         if ($appliedPromo && $total > 0) {
             $promo = Promocode::where('code', $appliedPromo['code'])
@@ -154,30 +153,26 @@ class CartController extends Controller
                 return redirect()->route('basket')->with('promo_error', 'Этот промокод уже использован или больше неактивен.');
             }
 
-            $alreadyUsed = Order::where('promo_code', $promo->code)
-                ->where(function ($query) use ($request) {
-                    if (Auth::check()) {
-                        $query->where('user_id', Auth::id());
-                    } else {
-                        $query->where('customer_email', $request->customer_email);
-                    }
-                })
-                ->exists();
+            $ordersWithPromo = Order::where('promo_code', $promo->code);
 
-            if ($alreadyUsed) {
+            if ($user) {
+                $ordersWithPromo->where('user_id', $user->id);
+            } else {
+                $ordersWithPromo->where('customer_email', $request->customer_email);
+            }
+
+            if ($ordersWithPromo->exists()) {
                 session()->forget('applied_promo');
 
                 return redirect()->route('basket')->with('promo_error', 'Вы уже использовали этот промокод.');
             }
 
-            $appliedPromo['discount_percent'] = (float) $promo->discount_percent;
-            $discountAmount = round(($total * $appliedPromo['discount_percent']) / 100, 2);
+            $discountAmount = round(($total * (float) $promo->discount_percent) / 100, 2);
             $promoCode = $promo->code;
         }
 
         $finalTotal = max(0, $total - $discountAmount);
 
-        $user = Auth::user();
         if ($request->boolean('use_bonuses') && $user && $user->bonus_balance > 0) {
             $bonusDiscount = min((int) $user->bonus_balance, (int) floor($finalTotal));
             $discountAmount += $bonusDiscount;
@@ -185,7 +180,7 @@ class CartController extends Controller
         }
 
         $order = Order::create([
-            'user_id' => Auth::id(),
+            'user_id' => $user?->id,
             'city' => session('selected_city', 'Томск'),
             'customer_name' => $request->customer_name,
             'customer_phone' => $request->customer_phone,
@@ -212,7 +207,7 @@ class CartController extends Controller
             $user->save();
         }
 
-        if (Auth::check()) {
+        if ($user) {
             $earnedBonuses = (int)round($finalTotal * 0.05);
             $user->bonus_balance += $earnedBonuses;
             $user->save();

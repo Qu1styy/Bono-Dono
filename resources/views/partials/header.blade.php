@@ -13,13 +13,13 @@
         <a class="header_buttons_menu_button button" href="tel:+78002503362">
             <img src="{{ asset('src/img/telephone.svg') }}" alt="телефон">
         </a>
-        <a class="header_buttons_menu_button button" href="{{ route('basket') }}" style="position: relative;">
+        <a class="header_buttons_menu_button button header_basket_button" href="{{ route('basket') }}">
             <img src="{{ asset('src/img/basket.svg') }}" alt="корзина">
             @php
                 $cartCount = array_sum(array_column(session('cart', []), 'quantity'));
             @endphp
             @if($cartCount > 0)
-                <span style="position: absolute; top: -4px; right: -4px; background: #FEBA00; color: #fff; font-size: 11px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff;">{{ $cartCount }}</span>
+                <span class="header_basket_count">{{ $cartCount }}</span>
             @endif
         </a>
         <a class="header_buttons_menu_button button" href="{{ Auth::check() ? route('profil') : route('login') }}">
